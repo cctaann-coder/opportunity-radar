@@ -58,7 +58,8 @@ input[type=number],input[type=search]{font:inherit;font-size:16px;height:48px;pa
 .seg .chip+.chip{border-left:0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .link{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
-.sample{font-size:13px;color:var(--mute);margin:0 0 14px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 4px}
+.tools{margin-bottom:14px}
 
 /* 結果 */
 .count{border-top:3px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
@@ -113,6 +114,7 @@ footer p{max-width:80ch;margin:0 0 8px}
   <div class="wrap grid">
     <aside>
       <p class="sample" id="sampleNote">目前顯示的是範例條件，改成你自己的就好，會記在這台裝置上。</p>
+      <div class="tools"><button class="link" id="clear">清除條件</button><button class="link" id="sample">換回範例條件</button></div>
       <fieldset>
         <legend>1. 年紀與性別</legend>
         <div class="row">
@@ -134,7 +136,6 @@ footer p{max-width:80ch;margin:0 0 8px}
         <legend>關鍵字 <span>選填</span></legend>
         <input id="q" type="search" placeholder="例如：外交部、駐村、論文">
       </fieldset>
-      <div class="tools"><button class="link" id="clear">清除條件</button><button class="link" id="sample">換回範例條件</button></div>
     </aside>
 
     <section aria-live="polite">
