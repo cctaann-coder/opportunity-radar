@@ -1532,7 +1532,7 @@ function drawYear(rows){
     cols.push({m: i === 0 ? "現在" : String(d.getMonth()+1), y: i > 0 && d.getMonth() === 0 ? "’"+String(d.getFullYear()).slice(2) : "", n, now: i === 0});
   }
   const max = Math.max(1, ...cols.map(c => c.n));
-  $("months").innerHTML = cols.map(c => `<div class="mcol${c.now?" now":""}" title="${c.n} 個"><span class="mcnt">${c.n||""}</span><div class="mbar" style="height:${c.n? Math.max(6, c.n/max*70):2}px"></div><span class="mlab">${esc(c.m)}${c.now?"":'<span class="mu">月</span>'}${c.y?`<small>${esc(c.y)}</small>`:""}</span></div>`).join("");
+  $("months").innerHTML = cols.map(c => `<div class="mcol${c.now?" now":""}" title="${c.n} 個"><span class="mcnt">${c.n||""}</span><div class="mbar" style="height:${c.n? Math.max(6, c.n/max*70):2}px"></div><span class="mlab">${esc(c.m)}${c.now?"":'<span class="mu">月</span>'}</span></div>`).join("");
 }
 
 function render(){
