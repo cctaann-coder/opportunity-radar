@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-family:"Noto Sa
 .lede b{color:var(--ink)}
 
 /* 年度時刻條 */
-.year{margin-top:28px;border-top:3px solid var(--line);padding-top:12px}
+.year{margin-top:24px}
 .year h2{font-size:15px;font-weight:700;margin:0 0 10px}
 .months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;align-items:end;height:120px}
 .mcol{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
@@ -103,10 +103,6 @@ footer p{max-width:80ch;margin:0 0 8px}
     <h1>沒人告訴你的機會</h1>
     <p class="sub">有人出錢讓你出國、進修、圓夢，只是沒人說</p>
     <p class="lede">很多機會一年只公告一次，知道時已經截止。填你的條件，<b>看你現在能申請什麼、明年什麼時候該去看</b>。</p>
-    <div class="year">
-      <h2 id="yearTitle">未來 12 個月，符合你條件的機會什麼時候開放</h2>
-      <div class="months" id="months"></div>
-    </div>
   </div>
 </header>
 
@@ -140,6 +136,10 @@ footer p{max-width:80ch;margin:0 0 8px}
 
     <section aria-live="polite">
       <div class="count" id="count"></div>
+      <div class="year">
+      <h2 id="yearTitle">未來 12 個月，符合你條件的機會什麼時候開放</h2>
+      <div class="months" id="months"></div>
+      </div>
       <div id="list"></div>
     </section>
   </div>
