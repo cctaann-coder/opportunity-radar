@@ -1456,8 +1456,8 @@ function match(x){
   const a = +st.age;
   if(a && ((x.ageMin && a < x.ageMin) || (x.ageMax && a > x.ageMax))) return null;
   if(st.ints.length && !x.ints.some(i => st.ints.includes(i))) return null;
-  if(st.q){ const hay = [x.title,x.org,x.benefit,x.whyCold,x.category].join(" ");
-    if(!st.q.trim().split(/\s+/).every(w => hay.includes(w))) return null; }
+  if(st.q){ const hay = [x.title,x.org,x.benefit,x.whyCold,x.category].join(" ").toLowerCase();
+    if(!st.q.trim().toLowerCase().split(/\s+/).every(w => hay.includes(w))) return null; }
   const ids = st.ids.length ? st.ids : IDS;
   const hit = ids.filter(i => x.aud[i]);
   if(!hit.length) return null;
