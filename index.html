@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>冷門政府機會雷達</title>
-<meta name="claude:search" content="搜尋台灣政府、政府捐助基金會與大學的冷門公共機會，例如出國交流、獎助補助、培訓與志工計畫。使用者填年紀、性別、身分與興趣，頁面列出可申請的機會、收件倒數與往年開放月份，並可加到行事曆提醒。白底黑字、紅色重點的瑞士時刻表風格，像一張機會時刻表或獎金獵人式的搜尋平台。">
+<title>沒人告訴你的機會</title>
+<meta name="claude:search" content="「沒人告訴你的機會」：搜尋台灣政府、政府捐助基金會與大學的冷門公共機會，例如出國交流、獎助補助、培訓與志工計畫。使用者填年紀、性別、身分與興趣，頁面列出可申請的機會、收件倒數與往年開放月份，並可加到行事曆提醒。白底黑字、紅色重點的瑞士時刻表風格，像一張機會時刻表或獎金獵人式的搜尋平台。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC"
 .wrap{max-width:1240px;margin:0 auto}
 header{border-top:10px solid var(--red)}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-family:"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:-.01em}
+.sub{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:10px 0 0;color:var(--red)}
 .lede{font-size:17px;max-width:62ch;margin:12px 0 0;color:var(--mute)}
 .lede b{color:var(--ink)}
 
@@ -96,8 +97,9 @@ footer p{max-width:80ch;margin:0 0 8px}
 <body>
 <header class="band">
   <div class="wrap">
-    <h1>冷門政府機會雷達</h1>
-    <p class="lede">出國交流、獎助補助、培訓、志工，很多公家機會一年只公告一次，知道時已經截止。填你的條件，<b>看你現在能申請什麼、明年什麼時候該去看</b>。</p>
+    <h1>沒人告訴你的機會</h1>
+    <p class="sub">有人出錢讓你出國、進修、圓夢，只是沒人說</p>
+    <p class="lede">很多機會一年只公告一次，知道時已經截止。填你的條件，<b>看你現在能申請什麼、明年什麼時候該去看</b>。</p>
     <div class="year">
       <h2 id="yearTitle">未來 12 個月，符合你條件的機會什麼時候開放</h2>
       <div class="months" id="months"></div>
@@ -143,7 +145,7 @@ footer p{max-width:80ch;margin:0 0 8px}
 <footer class="band">
   <div class="wrap">
     <p>每一筆都由人工上官網查證，查證日寫在各筆下方；資格、金額常寫在簡章附件，申請前請以官方公告為準。標示「資格待確認」的，是官網沒寫清楚你的身分能不能申請。</p>
-    <p>這一版不會自動更新資料，也不會上傳你填的任何條件。收錄範圍：中央部會、政府捐助財團法人、大學（以政大為例）。</p>
+    <p>這一版不會自動更新資料，也不會上傳你填的任何條件。收錄來源：中央部會、政府捐助的基金會、大學（以政大為例），共 <span id="total"></span> 筆。</p>
   </div>
 </footer>
 
@@ -1466,7 +1468,7 @@ function event(x, s){
   if(s.k === 2) return {day:s.next, title:`去${site(x)}網站看「${x.title}」有沒有新公告`};
   return null;
 }
-function evDesc(x){ return `往年情況：${x.statusNote || "見官網"}\n官方網址：${x.url}\n（冷門政府機會雷達提醒）`; }
+function evDesc(x){ return `往年情況：${x.statusNote || "見官網"}\n官方網址：${x.url}\n（沒人告訴你的機會・提醒）`; }
 function gUrl(x, ev){ const e = new Date(ev.day); e.setDate(e.getDate()+1);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.title)+"&dates="+ymd(ev.day)+"/"+ymd(e)+"&details="+encodeURIComponent(evDesc(x)); }
 function ics(x, ev){
@@ -1564,6 +1566,7 @@ $("list").onclick = e => {
   if(e.target.closest("[data-cal]")) art.querySelector(".cal").classList.toggle("show");
   if(e.target.closest("[data-ics]")) ics(x, event(x, status(x)));
 };
+$("total").textContent = DATA.length;
 drawControls(); render();
 }
 </script>
