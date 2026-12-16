@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冷門政府機會雷達</title>
+<meta name="claude:search" content="搜尋台灣政府、政府捐助基金會與大學的冷門公共機會，例如出國交流、獎助補助、培訓與志工計畫。使用者填年紀、性別、身分與興趣，頁面列出可申請的機會、收件倒數與往年開放月份，並可加到行事曆提醒。白底黑字、紅色重點的瑞士時刻表風格，像一張機會時刻表或獎金獵人式的搜尋平台。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);
+  --line:light-dark(#111111,#f2f2f2);--soft:light-dark(#f1f1f1,#1c1c1c);--hair:light-dark(#dcdcdc,#2e2e2e);
+  --red:#e4002b;--redsoft:light-dark(#fde7eb,#3a0a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.num,h1{font-family:"Archivo","Noto Sans TC",system-ui,sans-serif;font-stretch:112%;font-weight:800}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--red)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-family:"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:-.01em}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 0;color:var(--mute)}
+.lede b{color:var(--ink)}
+
+/* 年度時刻條 */
+.year{margin-top:28px;border-top:3px solid var(--line);padding-top:12px}
+.year h2{font-size:15px;font-weight:700;margin:0 0 10px}
+.months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;align-items:end;height:120px}
+.mcol{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.mbar{width:100%;background:var(--ink);min-height:2px;transition:height .3s}
+.mcol.now .mbar{background:var(--red)}
+.mcnt{font-size:13px;font-weight:700}
+.mlab{font-size:13px;color:var(--mute);white-space:nowrap}
+.mcol.now .mlab{color:var(--red);font-weight:700}
+
+/* 主區：左條件、右結果 */
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside{position:sticky;top:16px;border-top:3px solid var(--line);padding-top:14px}
+@media(max-width:860px){aside{position:static}}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+legend span{color:var(--mute);font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=number],input[type=search]{font:inherit;font-size:16px;height:48px;padding:0 12px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);width:100%}
+.age{width:110px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,input:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex}
+.seg .chip+.chip{border-left:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.sample{font-size:13px;color:var(--mute);margin:0 0 14px}
+
+/* 結果 */
+.count{border-top:3px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
+.count .big{font-size:clamp(44px,7vw,72px);line-height:1}
+.count .lbl{font-size:15px;color:var(--mute)}
+.count .red{color:var(--red)}
+.sec{margin-top:34px}
+.sec h2{font-size:20px;margin:0 0 4px;padding-bottom:8px;border-bottom:3px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--hair)}
+@media(max-width:520px){.item{grid-template-columns:minmax(0,78px) minmax(0,1fr);gap:12px}}
+.when .num{font-size:clamp(34px,5vw,52px);line-height:1}
+.when .unit{font-size:14px;font-weight:700;display:block;margin-top:4px}
+.when.open .num,.when.open .unit{color:var(--red)}
+.when .sub{font-size:13px;color:var(--mute);display:block}
+.item h3{font-size:18px;line-height:1.4;margin:0}
+.org{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:13px;padding:2px 8px;background:var(--soft)}
+.tag.f{background:var(--redsoft);color:var(--red);font-weight:700}
+.item p{margin:0 0 6px;max-width:68ch}
+.why{font-size:14px;color:var(--mute)}
+.why b{color:var(--ink)}
+.ask{border-left:4px solid var(--red);background:var(--redsoft);padding:8px 12px;font-size:14px;margin:8px 0}
+.ask b{color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:9px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;border-radius:0}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.cal{display:none;flex-basis:100%;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--soft)}
+.cal.show{display:flex}
+.cal .hint{flex-basis:100%;font-size:14px}
+.meta{font-size:13px;color:var(--mute);margin-top:6px}
+.empty{padding:40px 0;font-size:17px}
+footer{border-top:3px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.mbar{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>冷門政府機會雷達</h1>
+    <p class="lede">出國交流、獎助補助、培訓、志工，很多公家機會一年只公告一次，知道時已經截止。填你的條件，<b>看你現在能申請什麼、明年什麼時候該去看</b>。</p>
+    <div class="year">
+      <h2 id="yearTitle">未來 12 個月，符合你條件的機會什麼時候開放</h2>
+      <div class="months" id="months"></div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap grid">
+    <aside>
+      <p class="sample" id="sampleNote">目前顯示的是範例條件，改成你自己的就好，會記在這台裝置上。</p>
+      <fieldset>
+        <legend>1. 年紀與性別</legend>
+        <div class="row">
+          <input id="age" class="age" type="number" inputmode="numeric" min="10" max="99" placeholder="年紀" aria-label="年紀">
+          <div class="seg" id="gender" role="group" aria-label="性別">
+            <button class="chip" data-g="">不填</button><button class="chip" data-g="女">女</button><button class="chip" data-g="男">男</button>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. 我的身分 <span>可複選</span></legend>
+        <div class="chips" id="ids"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. 我有興趣的 <span>可複選</span></legend>
+        <div class="chips" id="ints"></div>
+      </fieldset>
+      <fieldset>
+        <legend>關鍵字 <span>選填</span></legend>
+        <input id="q" type="search" placeholder="例如：外交部、駐村、論文">
+      </fieldset>
+      <div class="tools"><button class="link" id="clear">清除條件</button><button class="link" id="sample">換回範例條件</button></div>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="count" id="count"></div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>每一筆都由人工上官網查證，查證日寫在各筆下方；資格、金額常寫在簡章附件，申請前請以官方公告為準。標示「資格待確認」的，是官網沒寫清楚你的身分能不能申請。</p>
+    <p>這一版不會自動更新資料，也不會上傳你填的任何條件。收錄範圍：中央部會、政府捐助財團法人、大學（以政大為例）。</p>
+  </div>
+</footer>
+
+<script>
+{
+const DATA = [
+ {
+  "id": "c01",
+  "title": "外交部選送國內非政府組織（NGO）幹部及青年學子赴海外國際非政府組織（INGO）實習計畫",
+  "org": "外交部 非政府組織國際事務會",
+  "layer": "中央部會",
+  "category": "出國實習",
+  "benefit": "選送現職 NGO 幹部及青年學子赴海外 INGO 實習；依 113 年公告，補助錄取者六成機票款及至多兩個月的部分生活費用",
+  "openMonths": [
+   3
+  ],
+  "deadline": "2026-05-08",
+  "statusNote": "115年 3/13 公告、5/8 截止（郵戳為憑，一律通訊報名）；往年約 3 月公告",
+  "url": "https://www.mofa.gov.tw/News_Content.aspx?n=95&s=121868",
+  "verified": "2026-12-16",
+  "whyCold": "94 年開辦至今只選送 74 名 NGO 幹部（外交部 NGO 雙語網），一年不到 4 人",
+  "aud": {
+   "NGO/協會工作者": "ok",
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "在職專班算不算「青年學子」簡章附件才寫，先問外交部 NGO 事務會",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流"
+  ]
+ },
+ {
+  "id": "c02",
+  "title": "外交部國際青年大使交流計畫",
+  "org": "外交部",
+  "layer": "中央部會",
+  "category": "國際交流",
+  "benefit": "遴選 50 位青年組 2 團出訪友邦（2026 年為帛琉、聖文森、聖克里斯多福及尼維斯），進行拜會、交流研習、志工服務及文化展演",
+  "openMonths": [
+   3
+  ],
+  "deadline": "2026-05-15",
+  "statusNote": "2026 年 3/31 公告、5/15 截止，已出訪；往年約 3–6 月公告",
+  "url": "https://www.mofa.gov.tw/News_Content.aspx?n=95&s=121997",
+  "verified": "2026-12-16",
+  "whyCold": "多數人只知道打工度假，不知道外交部每年招學生當青年大使出訪友邦",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "要「就讀大專院校及研究所」且 35 歲以下，在職專班可否先問外交部",
+  "ageMin": null,
+  "ageMax": 35,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "志工服務"
+  ]
+ },
+ {
+  "id": "c03",
+  "title": "國科會大專學生研究計畫",
+  "org": "國家科學及技術委員會（國科會）",
+  "layer": "中央部會",
+  "category": "獎助學金",
+  "benefit": "大學部學生在教授指導下做 8 個月研究，研究助學金每月 6,000 元，共 48,000 元，另可申請耗材等費用（每案最高 2 萬元）",
+  "openMonths": [
+   12
+  ],
+  "deadline": null,
+  "statusNote": "國科會約每年 12 月公告下一年度；學生線上申請約在隔年 2 月中下旬，各校內部截止日不同；研究期間 7/1 至隔年 2 月底",
+  "url": "https://www.nstc.gov.tw/folksonomy/qaList/52140c91-c680-44bb-9f91-c3a2966f4712?l=ch",
+  "verified": "2026-12-16",
+  "whyCold": "大學部也能拿國科會計畫和研究津貼，但多數學生以為只有研究生、教授才能申請",
+  "aud": {
+   "大學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c04",
+  "title": "國科會補助國內研究生出席國際學術會議",
+  "org": "國家科學及技術委員會（國科會）科教發展及國際合作處",
+  "layer": "中央部會",
+  "category": "活動補助",
+  "benefit": "補助碩博士生出國發表論文的部分差旅費（依國外出差旅費規定覈實報支，搭本國籍班機）",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "隨時可申請：學校最遲須在會議首日所屬月份的前一個月 1 日前送件；每人每年補助一次",
+  "url": "https://www.nstc.gov.tw/sci/ch/detail/bf1bf8bd-42b8-4089-aea6-45ed1fcc94bb",
+  "verified": "2026-12-16",
+  "whyCold": "研究生出國發表論文可以向國科會申請補助，但很多人只會找系上或自費",
+  "aud": {
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c05",
+  "title": "國科會補助博士生赴國外研究（千里馬計畫）",
+  "org": "國家科學及技術委員會（國科會）科教發展及國際合作處",
+  "layer": "中央部會",
+  "category": "獎助學金",
+  "benefit": "補助博士生赴國外研究機構研究，經費以一年 90 萬元為計算標準（部分補助）",
+  "openMonths": [
+   6
+  ],
+  "deadline": "2026-07-31",
+  "statusNote": "115年申請（116年出國）受理期間為 6/1–7/31 中午 12 時，已截止；116 年出國名單已公告",
+  "url": "https://www.nstc.gov.tw/sci/ch/detail/9fea56ff-9a28-4304-abb3-192109491942",
+  "verified": "2026-12-16",
+  "whyCold": "博士生出國研究有一整年的公費，但多數人只知道教育部的留學獎學金",
+  "aud": {
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "出國交流"
+  ]
+ },
+ {
+  "id": "c06",
+  "title": "文化部選送文化相關人才出國駐村交流計畫",
+  "org": "文化部",
+  "layer": "中央部會",
+  "category": "出國實習",
+  "benefit": "選送藝文創作者到國外藝術村駐村，文化部支付工作室租金，並補助生活費、創作費、往返機票、保險及簽證費",
+  "openMonths": null,
+  "deadline": "2025-10-15",
+  "statusNote": "115年版 2025/10/15 截止；114年版 2024/11/8 公告、12/5 截止。116年版公告未查到",
+  "url": "https://artres.moc.gov.tw/zh/calls/content/ff80818198faf3a20199377eb1f5002e",
+  "verified": "2026-12-16",
+  "whyCold": "公費出國駐村每年只送約 26 人，主要在藝文圈內流傳",
+  "aud": {
+   "藝文創作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "藝文創作"
+  ]
+ },
+ {
+  "id": "c07",
+  "title": "文化部青年村落文化行動計畫",
+  "org": "文化部",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "以個人名義提案，獲選後可獲文化部獎勵，到地方執行一年期（可申請兩年期）的在地文化行動",
+  "openMonths": [
+   9
+  ],
+  "deadline": "2026-10-15",
+  "statusNote": "116年度提案受理期間為 2026/9/1–10/15，已截止；往年約 9 月開放",
+  "url": "https://youthgo.moc.gov.tw/News_Content.aspx?n=2799&sms=11286&s=260741",
+  "verified": "2026-12-16",
+  "whyCold": "年齡放寬到 45 歲、外籍人士也能提案，很少人知道",
+  "aud": {
+   "藝文創作者": "ok",
+   "在職者": "ok",
+   "NGO/協會工作者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": 18,
+  "ageMax": 45,
+  "gender": null,
+  "ints": [
+   "藝文創作",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c08",
+  "title": "獎勵青年自組團隊參與志工行動計畫",
+  "org": "教育部青年發展署",
+  "layer": "中央部會",
+  "category": "活動補助",
+  "benefit": "6 人以上青年自組志工團隊，可領行動金：一般型最高 5 萬元、專案型最高 8 萬元、政策型最高 10 萬元",
+  "openMonths": [
+   3
+  ],
+  "deadline": "2026-10-15",
+  "statusNote": "專案型每年兩梯次：3/16–4/30、9/16–10/15；一般型原則上在活動開始前 37 天提案；政策型不定期公告",
+  "url": "https://www.yda.gov.tw/plan.aspx?p=1052",
+  "verified": "2026-12-16",
+  "whyCold": "不用掛靠社團或學校，幾個朋友就能組隊拿政府的志工行動金",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": 15,
+  "ageMax": 35,
+  "gender": null,
+  "ints": [
+   "志工服務",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c09",
+  "title": "iYouth voice 青年國際發聲及蹲點研習計畫",
+  "org": "教育部青年發展署",
+  "layer": "中央部會",
+  "category": "國際交流",
+  "benefit": "補助青年團隊出國發聲或到海外國際 NGO 蹲點研習，類別 1、2 每案最高 40 萬元（部分補助，自籌 20% 以上），可支用機票、簽證、保險、生活費",
+  "openMonths": null,
+  "deadline": "2026-12-31",
+  "statusNote": "分三階段收件：115/9/30、115/12/31、116/5/31 前；第二階段（12/31）尚未截止；115/10/28 有修正公告",
+  "url": "https://www.yda.gov.tw/plan.aspx?p=1020",
+  "verified": "2026-12-16",
+  "whyCold": "青年團隊可以到海外國際 NGO 蹲點，由政府補助機票和生活費，但多數人只知道打工度假",
+  "aud": {
+   "NGO/協會工作者": "ok",
+   "大學生": "ok",
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": 18,
+  "ageMax": 35,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "志工服務"
+  ]
+ },
+ {
+  "id": "c10",
+  "title": "產業人才投資方案（在職勞工訓練補助）",
+  "org": "勞動部勞動力發展署",
+  "layer": "中央部會",
+  "category": "培訓研習",
+  "benefit": "在職勞工上指定課程可補助 80% 或 100% 訓練費，每人 3 年內最高 7 萬元",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "課程常年分批開課，各課程報名時間不同；結訓後申請補助",
+  "url": "https://www.wda.gov.tw/News_Content.aspx?n=31&s=3400",
+  "verified": "2026-12-16",
+  "whyCold": "上班族進修課程可以讓政府出八成學費，很多人不知道有「3 年 7 萬」額度",
+  "aud": {
+   "在職者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": 15,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "培訓進修"
+  ]
+ },
+ {
+  "id": "c11",
+  "title": "國家環境教育獎（個人組）",
+  "org": "環境部",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "表揚推動環境教育績效卓著的個人：特優獎 10 萬元、優等獎 2 萬元，榮譽類個人獎 5 萬元及獎座",
+  "openMonths": [
+   5
+  ],
+  "deadline": null,
+  "statusNote": "依 115/7/16 修正的獎勵辦法，報名期間為辦理年度 5/1–7/31，由環境部統一受理；第 10 屆已於 2026/6 頒獎",
+  "url": "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=FL063903",
+  "verified": "2026-12-16",
+  "whyCold": "做社區或環境教育的個人也能拿國家級獎金，但報名要先拿到縣市政府推薦，知道的人很少",
+  "aud": {
+   "在職者": "ok",
+   "NGO/協會工作者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "c21",
+  "title": "後生行世界客家實習計畫（青年自主提案海外實習）",
+  "org": "客家委員會",
+  "layer": "中央部會",
+  "category": "出國實習",
+  "benefit": "自己提案出國做客家／公共事務短期實習：個人組每案補助5萬至15萬元，團體組（3-5人）每案30萬至40萬元",
+  "openMonths": [
+   5
+  ],
+  "deadline": "2026-06-15",
+  "statusNote": "2026年梯次已截止（115/6/15），7-10月出國執行；2027年梯次尚未公告，依今年節奏約5月公告",
+  "url": "https://www.hakka.gov.tw/chhakka/app/data/view?module=hotnews&id=25&serno=acdff1cd-25cd-4352-b111-5f3b4599cf61",
+  "verified": "2026-12-16",
+  "whyCold": "多數人以為要有客家血緣才能申請，其實不限，且是少見讓學生自己設計海外實習的補助",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "限 18–26 歲大學生、研究生，在職專班可否先問客委會",
+  "ageMin": 18,
+  "ageMax": 26,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c22",
+  "title": "臺灣青年海外搭僑計畫",
+  "org": "僑務委員會",
+  "layer": "中央部會",
+  "category": "國際交流",
+  "benefit": "暑假赴海外僑界參訪見習約7日（115年為巴黎、東京、首爾、吉隆坡、墨爾本、胡志明市、芝加哥，每組錄取12位）",
+  "openMonths": [
+   12
+  ],
+  "deadline": "2026-03-13",
+  "statusNote": "115年梯次已截止（報名期 2025-12-18 至 2026-03-13，原訂3/8後展延）；116年尚未查到公告，依往例約12月至隔年3月報名",
+  "url": "https://register.ocac.gov.tw/cht/index.php?/sign/115ocacbridge",
+  "verified": "2026-12-16",
+  "whyCold": "僑委會多半被認為只服務海外僑胞，很少人知道國內大學生也能被選送出國",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "限大專在學生（含碩博士），在職專班可否先問僑委會",
+  "ageMin": 18,
+  "ageMax": 30,
+  "gender": null,
+  "ints": [
+   "出國交流"
+  ]
+ },
+ {
+  "id": "c23",
+  "title": "促進原住民族國際交流補捐助（個人出席國際會議／論壇）",
+  "org": "原住民族委員會",
+  "layer": "中央部會",
+  "category": "國際交流",
+  "benefit": "補助出國參加國際會議、研討會、論壇或工作坊的機票（含簽證費）、生活費、註冊費、論文印製費等",
+  "openMonths": "常態",
+  "deadline": "2027-05-31",
+  "statusNote": "目前受理中：上半年度（活動在前一年12/6至當年6/30開始）申請期為前一年11/6至當年5/31；下半年度申請期為6/1至11/5；須於活動開始前30日提出",
+  "url": "https://law.cip.gov.tw/LawContent.aspx?id=FL039119",
+  "verified": "2026-12-16",
+  "whyCold": "非原住民也能申請（上限減半），主題涵蓋人權、生物多樣性、產業科技等，研究者和 NGO 工作者很少想到原民會",
+  "aud": {
+   "在職者": "ok",
+   "NGO/協會工作者": "ok",
+   "藝文創作者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c24",
+  "title": "青年回鄉行動獎勵計畫（個人提案回農村）",
+  "org": "農業部農村發展及水土保持署",
+  "layer": "中央部會",
+  "category": "創業輔導",
+  "benefit": "通過者每年最高80萬元獎勵金（行動實踐獎可執行1-3年；另有培育紮根獎），在農村社區落地執行自己的行動計畫",
+  "openMonths": [
+   7
+  ],
+  "deadline": "2026-09-08",
+  "statusNote": "116年度已截止（115/7/10 至 115/9/8 中午12時）；117年度依往例約7-8月公告",
+  "url": "https://ruralup.ardswc.gov.tw/backend/media/signup_process/brochure/116%E5%B9%B4%E9%9D%92%E5%B9%B4%E5%9B%9E%E9%84%89%E8%A1%8C%E5%8B%95%E7%8D%8E%E5%8B%B5%E8%A8%88%E7%95%AB%E5%BE%B5%E4%BB%B6%E9%A0%88%E7%9F%A5%E5%85%AC%E5%91%8A%E7%89%88.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "不是「從農」補助，而是給想在農村做社會影響力行動的個人，年齡上限到45歲",
+  "aud": {
+   "在職者": "ok",
+   "NGO/協會工作者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": 18,
+  "ageMax": 45,
+  "gender": null,
+  "ints": [
+   "創業",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c25",
+  "title": "海洋委員會補助大專校院學生專題研究計畫",
+  "org": "海洋委員會",
+  "layer": "中央部會",
+  "category": "獎助學金",
+  "benefit": "每案研究助學金5萬元給提案學生，另可申請耗材／圖書／雜項至多5萬元",
+  "openMonths": [
+   10
+  ],
+  "deadline": "2026-11-30",
+  "statusNote": "116年度徵件已截止（115/10/21 公告，至 115/11/30）；依往例每年10-11月徵件",
+  "url": "https://www.oac.gov.tw/ch/home.jsp?id=67&parentpath=0,6&mcustomize=bulletin_view.jsp&dataserno=202610210001",
+  "verified": "2026-12-16",
+  "whyCold": "大學部也能拿到的研究經費，名額小、只在海委會公告，學生很少知道",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "要透過學校申請，在職專班可否先問研發處",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c26",
+  "title": "116年挺海洋共創國際影響力計畫（徵件補助）",
+  "org": "海洋委員會",
+  "layer": "中央部會",
+  "category": "活動補助",
+  "benefit": "補助團體辦理具國際影響力的海洋相關計畫，每案上限80萬元",
+  "openMonths": [
+   10
+  ],
+  "deadline": "2026-12-31",
+  "statusNote": "受理中：115/10/29 公告，收件至 2026-12-31 下午5時（以收文登錄時間為準）",
+  "url": "https://www.oac.gov.tw/ch/home.jsp?id=67&parentpath=0,6&mcustomize=bulletin_view.jsp&dataserno=202610290002",
+  "verified": "2026-12-16",
+  "whyCold": "只公告在海委會網站，海洋以外領域的 NGO 很少注意到可用「國際影響力」角度申請",
+  "aud": {
+   "NGO/協會工作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c27",
+  "title": "衛生福利部保護服務博碩士論文徵選",
+  "org": "衛生福利部（保護服務司）",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "把家暴、性侵、兒少／老人／身障保護等主題的學位論文改寫投稿，評選後頒獎（獎項金額官網頁面未列）",
+  "openMonths": [
+   5
+  ],
+  "deadline": "2026-08-31",
+  "statusNote": "115年已截止（115/5/8 公告，至 115/8/31）；116年是否續辦待公告",
+  "url": "https://mohw.gov.tw/cp-101-86306-1.html",
+  "verified": "2026-12-16",
+  "whyCold": "論文獎只掛在衛福部「活動訊息」頁，社工、法律、心理、傳播等相關論文都可能符合",
+  "aud": {
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "限 113/8/1–115/8/31 取得學位者，畢業時間先對一下",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "c29",
+  "title": "教育部學海築夢／新南向學海築夢（國外專業實習）",
+  "org": "教育部（國際及兩岸教育司）",
+  "layer": "中央部會",
+  "category": "出國實習",
+  "benefit": "赴國外企業／機構連續實習至少28日（印尼25日），每人至少補助一張國際來回經濟艙機票，可另含生活費",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "115年第2次甄選：各校 8/1-9/30 上傳計畫書，教育部 11/30 前公告；115年第2梯次名單已於 2026-12-02 公布；116年要點說明簡報已於 2026-11-17 上架。學生須先經各校校內甄選，校內時程各校不同",
+  "url": "https://www.studyabroad.moe.gov.tw/new/index/index/year/115",
+  "verified": "2026-12-16",
+  "whyCold": "大家知道學海飛颺（交換），較少人知道「築夢」是補助出國實習，而且由老師帶隊提案、學生跟著申請",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "c30",
+  "title": "公民科技創新賽（2026 主題：防災積木元件創新賽）",
+  "org": "數位發展部（Civic Tech Taiwan）",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "個人或1-4人小隊提出數位公共服務／防災元件創意，最多6件入選，每件郵政禮券16,800元",
+  "openMonths": [
+   4
+  ],
+  "deadline": "2026-06-01",
+  "statusNote": "2026年已截止（4/24-6/1），結果 7/2 公布；2027年主題與時程尚未公告",
+  "url": "https://civictech.moda.gov.tw/",
+  "verified": "2026-12-16",
+  "whyCold": "比總統盃黑客松小眾、門檻低，一個人也能報名",
+  "aud": {
+   "在職者": "ok",
+   "在職專班學生": "ok",
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "NGO/協會工作者": "ok",
+   "藝文創作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "f01",
+  "title": "國藝會常態補助－各類別國際文化交流（出國）",
+  "org": "財團法人國家文化藝術基金會",
+  "layer": "政府捐助財團法人",
+  "category": "國際交流",
+  "benefit": "補助藝文工作者或團體出國參加重要國際展演、會議、藝術節、競賽或受邀駐地等交流計畫",
+  "openMonths": "常態",
+  "deadline": "2027-01-15",
+  "statusNote": "收件中：第1期 2026/12/16–2027/01/15（計畫 2027/03/01 起執行）；之後每奇數月15日截止，共6期",
+  "url": "https://www.ncafroc.org.tw/founding_detail.html?sid=46",
+  "verified": "2026-12-16",
+  "whyCold": "多數人以為國藝會只補助大型團體，其實個人藝文工作者出國參展、參加會議也能一年六次隨時申請",
+  "aud": {
+   "藝文創作者": "ok",
+   "NGO/協會工作者": "ok",
+   "在職者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "藝文創作",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "f02",
+  "title": "國藝會「海外藝遊專案」",
+  "org": "財團法人國家文化藝術基金會",
+  "layer": "政府捐助財團法人",
+  "category": "國際交流",
+  "benefit": "補助年輕藝術工作者自行規劃至少30天的海外藝術充電、考察行程",
+  "openMonths": [
+   9
+  ],
+  "deadline": "2026-09-30",
+  "statusNote": "第13屆已於9/15–9/30收件結束（公告日期2026-07-13）；下一屆時間未定",
+  "url": "https://www.ncafroc.org.tw/founding_detail.html?sid=64",
+  "verified": "2026-12-16",
+  "whyCold": "不用交成果展演、只要出去『看』的自主遊學補助，藝術圈外幾乎沒人知道",
+  "aud": {
+   "藝文創作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "藝文創作"
+  ]
+ },
+ {
+  "id": "f03",
+  "title": "國藝會「臺灣書寫專案」",
+  "org": "財團法人國家文化藝術基金會",
+  "layer": "政府捐助財團法人",
+  "category": "獎助學金",
+  "benefit": "補助以臺灣為主題的文字或圖文創作，共4案、每案至多新台幣60萬元，通過考核後協助出版推廣",
+  "openMonths": [
+   12
+  ],
+  "deadline": "2026-12-31",
+  "statusNote": "收件中：2026/12/01–2026/12/31，月底截止",
+  "url": "https://www.ncafroc.org.tw/founding_detail.html?sid=52",
+  "verified": "2026-12-16",
+  "whyCold": "金額高達60萬卻只在年底開一個月，又只收4案，一般寫作者很少注意到",
+  "aud": {
+   "藝文創作者": "ok",
+   "在職者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "藝文創作",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "f04",
+  "title": "國藝會「表演藝術評論人專案」",
+  "org": "財團法人國家文化藝術基金會",
+  "layer": "政府捐助財團法人",
+  "category": "徵選競賽",
+  "benefit": "徵選並培育表演藝術評論寫作人才，補助長期觀察與書寫",
+  "openMonths": [
+   5
+  ],
+  "deadline": "2026-05-15",
+  "statusNote": "2026年度已於5/1–5/15收件結束（公告日期2026-03-23）",
+  "url": "https://www.ncafroc.org.tw/founding_detail.html?sid=72",
+  "verified": "2026-12-16",
+  "whyCold": "「寫評論也能拿補助」很少人知道，喜歡看戲又會寫的人是隱形受眾",
+  "aud": {
+   "藝文創作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "藝文創作",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "f05",
+  "title": "國藝會「策展人培力@美術館專案」",
+  "org": "財團法人國家文化藝術基金會",
+  "layer": "政府捐助財團法人",
+  "category": "培訓研習",
+  "benefit": "提供新興、潛力策展人展覽資金補助，並由合作美術館提供場地與行政支援",
+  "openMonths": [
+   10
+  ],
+  "deadline": "2025-10-15",
+  "statusNote": "最近一次為2025年度，10/1–10/15受理（公告2025-06-30）；官網目前列為「時間未定」，2026年度未見公告",
+  "url": "https://www.ncafroc.org.tw/founding_detail.html?sid=67",
+  "verified": "2026-12-16",
+  "whyCold": "直接把新手策展人送進公立美術館辦展，門路只在國藝會網站深處",
+  "aud": {
+   "藝文創作者": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "藝文創作",
+   "培訓進修"
+  ]
+ },
+ {
+  "id": "f06",
+  "title": "國合會「海外服務工作團」長期海外志工",
+  "org": "財團法人國際合作發展基金會（國合會）",
+  "layer": "政府捐助財團法人",
+  "category": "出國實習",
+  "benefit": "派駐友邦服務 1 年；國合會負擔服務前訓練、體檢、來回經濟艙機票、生活津貼、海外醫療及急難救助保險，海外合作單位另提供住宿",
+  "openMonths": [
+   1,
+   5
+  ],
+  "deadline": "2026-06-30",
+  "statusNote": "115年度兩梯次：第1梯次 1/2–2/23、第2梯次 5/25–6/30，皆已截止；116年度尚未公告",
+  "url": "https://www.icdf.org.tw/wSite/ct?xItem=75062&ctNode=31259&mp=1",
+  "verified": "2026-12-16",
+  "whyCold": "民國 85 年開辦至今共派遣 939 人次、48 國（115 年第 2 梯次簡章），一年只招約 38 人",
+  "aud": {
+   "在職者": "ok",
+   "NGO/協會工作者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": 20,
+  "ageMax": 65,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "志工服務"
+  ]
+ },
+ {
+  "id": "f07",
+  "title": "國合會「海外服務工作團」專案志工（例：史瓦帝尼代謝性慢性病防治體系強化計畫）",
+  "org": "財團法人國際合作發展基金會（國合會）",
+  "layer": "政府捐助財團法人",
+  "category": "出國實習",
+  "benefit": "依特定援外計畫需求，招募護理、流病統計、資訊等專長志工赴當地服務約6個月",
+  "openMonths": "不定期",
+  "deadline": "2026-12-14",
+  "statusNote": "史瓦帝尼專案（公告2026-11-04）已於12/14截止；另有索馬利蘭醫療資訊管理專案（公告2026-10-08）等，不定期開缺",
+  "url": "https://www.icdf.org.tw/wSite/ct?xItem=75613&ctNode=31259&mp=1",
+  "verified": "2026-12-16",
+  "whyCold": "一年只開幾個缺、隨計畫不定期冒出，沒追國合會公告就會錯過",
+  "aud": {
+   "在職者": "ok",
+   "NGO/協會工作者": "ok"
+  },
+  "ask": null,
+  "ageMin": 20,
+  "ageMax": 65,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "志工服務"
+  ]
+ },
+ {
+  "id": "f08",
+  "title": "臺加雙邊人才研習計畫－全球鏈結研究實習（Mitacs GRI）",
+  "org": "財團法人國家實驗研究院（受國科會委託，與加拿大Mitacs合辦）",
+  "layer": "政府捐助財團法人",
+  "category": "出國實習",
+  "benefit": "赴加拿大研究機構12週研究實習，最高加幣12,000元獎學金，另可申請國科會新台幣30,000元",
+  "openMonths": [
+   8
+  ],
+  "deadline": "2026-09-16",
+  "statusNote": "2027 GRI 已於太平洋時間2026/09/16 13:00截止；實習期間2027年5–10月；名額上限60位",
+  "url": "https://tctt.niar.org.tw/plans/gri",
+  "verified": "2026-12-16",
+  "whyCold": "全額資助的加拿大暑期研究實習，名額60位卻多半只在理工學院內流傳",
+  "aud": {
+   "大學生": "ok"
+  },
+  "ask": null,
+  "ageMin": 18,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "研究發表"
+  ]
+ },
+ {
+  "id": "f09",
+  "title": "臺加雙邊人才研習計畫－全球鏈結研究獎學金（Mitacs GRA）",
+  "org": "財團法人國家實驗研究院（受國科會委託，與加拿大Mitacs合辦）",
+  "layer": "政府捐助財團法人",
+  "category": "獎助學金",
+  "benefit": "赴加拿大大學研究實習12–48週，最高加幣6,000元（12–24週）或12,000元（24–48週）",
+  "openMonths": "常態",
+  "deadline": null,
+  "statusNote": "無固定截止日，依各加拿大大學規定；建議於計畫開始前12–16週送件，審查約10–12週",
+  "url": "https://tctt.niar.org.tw/plans/gra",
+  "verified": "2026-12-16",
+  "whyCold": "碩博士生、博士後也能隨時申請的加拿大研究獎學金，知名度遠低於GRI",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": 18,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "研究發表",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u01",
+  "title": "Meta X 政治大學獎學金－碩士在職專班學位論文獎",
+  "org": "政大傳播學院",
+  "layer": "大學（以政大為例）",
+  "category": "獎助學金",
+  "benefit": "研究主題與大數據、元宇宙、AI 或社群媒體相關的在職專班學位論文，每學期 1 名、獎金新臺幣 1 萬元",
+  "openMonths": [
+   9
+  ],
+  "deadline": null,
+  "statusNote": "115-1 學期已於 2026-11-20 公告得主（傳在碩 1 名）；每年開放 2 次、於每學期期初公告，下一梯次預計 115-2 學期初（約 2027 年 2–3 月），請留意傳院公告",
+  "url": "https://ccphd.nccu.edu.tw/PageDoc?fid=12654",
+  "verified": "2026-12-16",
+  "whyCold": "專為在職專班設的論文獎，每學期只 1 名，公告放在博士班網站的「徵稿獎助」頁，EMA 生很少會去看",
+  "aud": {
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u02",
+  "title": "Meta X 政治大學獎學金－國際研討會論文發表獎",
+  "org": "政大傳播學院",
+  "layer": "大學（以政大為例）",
+  "category": "獎助學金",
+  "benefit": "在國際研討會發表（全文審查、標註傳院）的論文，每學期 2 名、每名新臺幣 5 萬元",
+  "openMonths": [
+   9
+  ],
+  "deadline": null,
+  "statusNote": "115-1 學期得主已於 2026-11-20 公告；每學期辦理，研討會發表後申請",
+  "url": "https://ccphd.nccu.edu.tw/PageDoc?fid=12654",
+  "verified": "2026-12-16",
+  "whyCold": "5 萬元的發表獎金額高，但每學期只有個位數人申請，公告藏在博士班網頁",
+  "aud": {
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "寫「本院碩博士生」，同系列另一獎排除在職專班，先問傳院",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u03",
+  "title": "學生出席國際學術會議發表論文補助",
+  "org": "政大研究發展處",
+  "layer": "大學（以政大為例）",
+  "category": "活動補助",
+  "benefit": "以政大名義在國際會議口頭發表，補助機票、生活費、保險、註冊費（依地區定額，台灣舉辦者僅補註冊費），每人每年 1 次",
+  "openMonths": "常態",
+  "deadline": null,
+  "statusNote": "隨時受理；須於會議舉行日前 7 個工作日將紙本申請表送達研發處，並先在 iNCCU 線上申請；會後 1 個月內核銷",
+  "url": "https://ord.nccu.edu.tw/zh-tw/Plan/awards-subsidies/%E5%AD%B8%E7%94%9F",
+  "verified": "2026-12-16",
+  "whyCold": "多數學生以為校級出國開會補助只給老師，其實學生也能申請",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "須先申請國科會補助，但國科會排除在職專班，先問研發處",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u04",
+  "title": "學生出國進修或參與國際活動獎學金",
+  "org": "政大傳播學院",
+  "layer": "大學（以政大為例）",
+  "category": "國際交流",
+  "benefit": "補助傳院學生出國進修或參加國際活動，115 學年度得主每人約新臺幣 1 萬至 1.25 萬元",
+  "openMonths": [
+   8
+  ],
+  "deadline": "2026-09-02",
+  "statusNote": "115 學年度已於 2026-09-02 截止，2026-10-16 公告 10 位得主；下一梯次預計 116 學年度（2027 年夏）",
+  "url": "https://comm.nccu.edu.tw/PageDoc/Detail?fid=11116&id=43255",
+  "verified": "2026-12-16",
+  "whyCold": "學院自己辦的出國獎學金，115 學年度全院只有 10 人得獎",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "沒寫排除在職專班，但今年得主沒有 EMA 生，先問傳院",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u05",
+  "title": "李金銓教授國際獎學金",
+  "org": "政大傳播學院",
+  "layer": "大學（以政大為例）",
+  "category": "國際交流",
+  "benefit": "獎勵過去 1 年內有實體國際移動（交換、移地研究、出席研討會、競賽、參展／策展）的傳院學生，115 學年度得主獲新臺幣 23,000 元",
+  "openMonths": [
+   8
+  ],
+  "deadline": "2026-09-02",
+  "statusNote": "115 學年度已截止，2026-10-16 公告 1 位得主；下一梯次預計 2027 年夏",
+  "url": "https://ccphd.nccu.edu.tw/PageDoc?fid=12654",
+  "verified": "2026-12-16",
+  "whyCold": "是事後獎勵而非事前申請，出國開會或參展回來的人常不知道還能補申請",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "沒提在職專班，先問傳院",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u06",
+  "title": "傳播學院碩士在職專班研究生獎學金",
+  "org": "政大傳播學院 EMA 在職專班",
+  "layer": "大學（以政大為例）",
+  "category": "獎助學金",
+  "benefit": "專班一、二年級研究生每學期可申請的班內獎學金",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "每學期申請一次，須在開學後的規定時間內提出；網頁未載明期限，以專班辦公室通知為準",
+  "url": "https://ema.comm.nccu.edu.tw/student.php",
+  "verified": "2026-12-16",
+  "whyCold": "只放在 EMA 網站的「學生專區」和下載區，很多同學不知道在職專班也有自己的獎學金",
+  "aud": {
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u07",
+  "title": "學生赴東協國家短期交換獎學金",
+  "org": "政大國際合作事務處",
+  "layer": "大學（以政大為例）",
+  "category": "國際交流",
+  "benefit": "到東協國家交換，每人每學期新臺幣 2 萬元（交換兩學期共 3 萬元）",
+  "openMonths": [
+   11
+  ],
+  "deadline": "2026-11-30",
+  "statusNote": "115-2 學期梯次已於 2026-11-30 截止；每年約 5–6 月、11–12 月各辦理一次，下一梯次約 2027 年 5 月",
+  "url": "https://oic.nccu.edu.tw/Post/16174",
+  "verified": "2026-12-16",
+  "whyCold": "東協交換冷門，又可以和其他交換獎學金分開申請，競爭比歐美日少很多",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "沒提在職專班，且要先通過交換甄選，先問國合處",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u08",
+  "title": "寫作中心一對一寫作諮詢",
+  "org": "政大中文寫作中心",
+  "layer": "大學（以政大為例）",
+  "category": "培訓研習",
+  "benefit": "輔導員一對一諮詢學術論文、課堂報告、履歷、演講稿，每人每週 1 小時，有晚間 18:00–21:00 時段",
+  "openMonths": "常態",
+  "deadline": null,
+  "statusNote": "學期中常態排班，線上預約；115-1「寫作週」講座已於 12 月舉行",
+  "url": "https://www.nccu.edu.tw/p/406-1000-10147,r101.php?Lang=zh-tw",
+  "verified": "2026-12-16",
+  "whyCold": "研究生多半以為寫作中心只服務大學部，其實論文和履歷都能諮詢，晚上的時段很適合在職生",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "寫「本校在學學生」，未區分學制，先問寫作中心",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "培訓進修"
+  ]
+ },
+ {
+  "id": "u11",
+  "title": "學生急難慰助（隨到隨辦）",
+  "org": "政大學務處（生活事務暨僑生輔導組）",
+  "layer": "大學（以政大為例）",
+  "category": "獎助學金",
+  "benefit": "在學學生（含研究生）家庭經濟突遭重大困境或急難事故，可申請急難慰助金",
+  "openMonths": "常態",
+  "deadline": null,
+  "statusNote": "隨到隨辦；須於事實發生之日起 3 個月內提出（115學年度學生各類補助彙整表，製表日期 115.08.03）",
+  "url": "https://la.nccu.edu.tw/upload/27/doc/42169/115學年度學生各類補助彙整表.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "大家只知道學雜費減免，不知道遇到家裡突發狀況，學校有隨到隨辦的急難慰助",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "寫「在學學生（含研究生）」，未提在職專班，先問學務處",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u12",
+  "title": "學生國際性實習活動獎助學金",
+  "org": "政大學務處職涯中心",
+  "layer": "大學（以政大為例）",
+  "category": "出國實習",
+  "benefit": "自己找到海外（含陸港澳）實習機會並連續實習 30 天以上，可事後申請獎助金，清寒者從優",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "作業要點 113/5/27 第104次學生事務會議修正；申請期限依學務處職涯中心公告；事後補助，實習結束 2 週內繳週記、2,000字心得、機票登機證明",
+  "url": "https://psy.nccu.edu.tw/upload/5/doc/34188/國立政治大學學生國際性實習活動獎助學金作業要點final.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "多數人以為海外實習只有學海築夢這種老師帶隊的計畫，不知道自己找的實習也能回頭申請學校補助",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "要點未提在職專班，先問職涯中心",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "出國交流",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u14",
+  "title": "國立政治大學英語能力檢定考試獎勵金",
+  "org": "政大教務處",
+  "layer": "大學（以政大為例）",
+  "category": "獎助學金",
+  "benefit": "英檢聽說讀寫皆達學校標準即可領一次獎勵金；大一新生考培力英檢達標可再多領 1,000 元",
+  "openMonths": "不定期",
+  "deadline": null,
+  "statusNote": "要點 113/7/15 校長核定；依每學期教務處公告之申請時程受理；經費來自教育部雙語化學習計畫等，經費中斷得停止或調降",
+  "url": "https://stat.nccu.edu.tw/uploads/asset/data/68819f3a311fc83967f11bf5/_%E5%8D%81%E4%B8%80__%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8%E8%8B%B1%E8%AA%9E%E8%83%BD%E5%8A%9B%E6%AA%A2%E5%AE%9A%E8%80%83%E8%A9%A6%E7%8D%8E%E5%8B%B5%E8%A6%81%E9%BB%9E.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "考過英檢只拿去畢業門檻用，很少人知道成績單還能回學校換獎勵金",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "獎項競賽",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "u15",
+  "title": "博碩士學位論文獎",
+  "org": "政大教務處",
+  "layer": "大學（以政大為例）",
+  "category": "徵選競賽",
+  "benefit": "碩士論文得獎者獎金 3 萬元＋獎狀（指導教授 1 萬元）；博士 5 萬元（指導教授 2 萬元）",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "設置辦法 113/1/12 第227次校務會議修正；每學年辦理一次，期程依教務處公告；由指導教授或口試委員向學院推薦，每院至多推碩士 2 名、博士 1 名",
+  "url": "https://pa.nccu.edu.tw/upload/2/doc/32490/政大博碩士學位論文獎設置辦法.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "畢業後兩學年內都還能被推薦，但要老師主動提名，學生自己多半不知道有這個獎",
+  "aud": {
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "沒有排除在職專班，但要學院推薦，先問所辦",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "研究發表",
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "u16",
+  "title": "政大創意點子黑客松競賽（點子狂潮，政是現在）",
+  "org": "政大產學營運暨創新育成總中心（創立方）",
+  "layer": "大學（以政大為例）",
+  "category": "創業輔導",
+  "benefit": "全校性黑客松，先上設計思考等系列工作坊，再組隊把點子做成提案競賽",
+  "openMonths": null,
+  "deadline": null,
+  "statusNote": "2025 首屆 5/17–18 舉辦；2026 屆 3 月起有系列工作坊、4/27 設計思考工作坊揭開序幕，6/16 有新聞報導；2027 屆尚未看到公告",
+  "url": "https://ciciihackathon.nccu.edu.tw/",
+  "verified": "2026-12-16",
+  "whyCold": "才辦第二屆、只在專屬子網站公告，非商學院學生很少注意到",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "參賽資格官網未寫清楚，先問創立方",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": null,
+  "ints": [
+   "創業",
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "w01",
+  "title": "國科會「鼓勵女性從事科學及技術研究專案計畫」（116年度）",
+  "org": "國家科學及技術委員會（國科會）",
+  "layer": "中央部會",
+  "category": "獎助學金",
+  "benefit": "給近3年沒拿過國科會專題計畫的女性研究人員的個別型研究計畫補助，可執行1至3年",
+  "openMonths": [
+   11
+  ],
+  "deadline": "2026-12-31",
+  "statusNote": "116年度徵求中：臺大公告寫明，主持人須於2026-12-31（四）上午9:00前在國科會網站完成線上申請。這是臺大校內的截止時間，其他學校的校內截止日可能不同，國科會的最終收件日未讀到原文。",
+  "url": "https://ord.ntu.edu.tw/w/ordntuEN/news_plan_26110915161458548",
+  "verified": "2026-12-16",
+  "whyCold": "只在各校研發處轉發，學界以外幾乎沒人知道有女性專屬的研究計畫管道",
+  "aud": {
+   "在職者": "check",
+   "碩博士生": "check"
+  },
+  "ask": "限在國科會補助機構任職的女性研究人員，先問任職單位研發處",
+  "ageMin": null,
+  "ageMax": null,
+  "gender": "女",
+  "ints": [
+   "研究發表",
+   "獎助補助"
+  ]
+ },
+ {
+  "id": "w02",
+  "title": "女性創業菁英獎（女性創業飛雁計畫）",
+  "org": "經濟部中小及新創企業署（執行：財團法人中山管理教育基金會）",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "國家級女性創業獎項，分「卓越經營組」與「科技應用組」，得獎後可銜接顧問輔導、品牌推廣、國際參展與商機媒合等資源",
+  "openMonths": [
+   4
+  ],
+  "deadline": "2026-06-01",
+  "statusNote": "115年度（第15屆）於4/1–6/1徵件，已截止；下一屆預計明年春天。這個時程是從工商時報2026-04-02的報導讀到，中企署官網頁面上沒有寫日期。",
+  "url": "https://www.sme.gov.tw/article-tw-2900-13874",
+  "verified": "2026-12-16",
+  "whyCold": "知道的多半是新創圈的人，一般在職女性創業者不知道有女性專屬的國家獎項",
+  "aud": {
+   "在職者": "ok",
+   "在職專班學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": "女",
+  "ints": [
+   "創業",
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "w03",
+  "title": "TechGiCS 科技女婕思競賽（資安闖天關／創意發想賽）",
+  "org": "國科會（指導：國科會、教育部；執行：台北市電腦公會等）",
+  "layer": "中央部會",
+  "category": "徵選競賽",
+  "benefit": "女學生專屬的資安／STEM 團體競賽，決賽有完賽證書、獎狀、獎牌、企業贊助獎項及企業學研單位實習機會",
+  "openMonths": [
+   3
+  ],
+  "deadline": "2026-03-31",
+  "statusNote": "2026年第6屆：3/4 啟動，3/8–3/31 組隊報名，5/30 決賽，已結束；下一屆預計明年3月",
+  "url": "https://www.mlsh.tp.edu.tw/uploads/1773198801982Ze4K6ymd.pdf",
+  "verified": "2026-12-16",
+  "whyCold": "只透過高中、大專校內轉發，報名人數一屆約4千人，社會大眾幾乎沒聽過",
+  "aud": {
+   "大學生": "ok"
+  },
+  "ask": null,
+  "ageMin": null,
+  "ageMax": null,
+  "gender": "女",
+  "ints": [
+   "獎項競賽"
+  ]
+ },
+ {
+  "id": "w05",
+  "title": "大專女學生領導力培訓營",
+  "org": "教育部青年發展署",
+  "layer": "中央部會",
+  "category": "培訓研習",
+  "benefit": "免報名費的三天兩夜領導力培訓營（北中南3梯，每梯正取80名），只收1,000元保證金且全程參加後退還，清寒學生可另外補助交通費",
+  "openMonths": [
+   5
+  ],
+  "deadline": null,
+  "statusNote": "沒有讀到115年度簡章。114年度是公告日起報名到5/29，7–8月開營。115年度確定有辦（青發署10/11辦過歷屆學員交流會），但報名日期未查證。",
+  "url": "https://osa_activity.ntu.edu.tw/board/download/sn/1917",
+  "verified": "2026-12-16",
+  "whyCold": "已經辦了二十多年，但只在大專校院學務處轉發，碩士生也能報名卻很少人知道",
+  "aud": {
+   "大學生": "ok",
+   "碩博士生": "ok",
+   "在職專班學生": "check"
+  },
+  "ask": "限 30 歲以下大學及研究所在學女學生，在職專班可否先問青年署",
+  "ageMin": null,
+  "ageMax": 30,
+  "gender": "女",
+  "ints": [
+   "培訓進修"
+  ]
+ }
+];
+const IDS = ["在職者","在職專班學生","大學生","碩博士生","NGO/協會工作者","藝文創作者"];
+const INTS = ["出國交流","獎助補助","培訓進修","志工服務","藝文創作","研究發表","創業","獎項競賽"];
+const SAMPLE = {age:38, g:"女", ids:["在職者","在職專班學生","NGO/協會工作者"], ints:["出國交流","獎助補助"], q:""};
+const KEY = "radar-v2";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let st = load();
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v) return {...v, saved:true}; }catch(e){} return {...SAMPLE, saved:false}; }
+function save(){ st.saved = true; try{ localStorage.setItem(KEY, JSON.stringify({age:st.age,g:st.g,ids:st.ids,ints:st.ints,q:st.q})); }catch(e){} }
+
+function today(){ const d = new Date(); d.setHours(0,0,0,0); return d; }
+function pd(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function fmt(d){ return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(); }
+function ymd(d){ return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"); }
+function nextOpen(ms){ const t = today(); let b = null;
+  for(const m of ms){ let d = new Date(t.getFullYear(), m-1, 1); if(d <= t) d = new Date(t.getFullYear()+1, m-1, 1); if(!b || d < b) b = d; } return b; }
+
+function status(x){
+  const t = today();
+  if(x.deadline){ const dl = pd(x.deadline);
+    if(dl >= t) return {k:0, days:Math.round((dl-t)/864e5), dl}; }
+  if(x.openMonths === "常態") return {k:1};
+  if(Array.isArray(x.openMonths) && x.openMonths.length) return {k:2, next:nextOpen(x.openMonths), closed:!!x.deadline};
+  return {k:3};
+}
+
+function match(x){
+  if(st.g === "男" && x.gender === "女") return null;
+  const a = +st.age;
+  if(a && ((x.ageMin && a < x.ageMin) || (x.ageMax && a > x.ageMax))) return null;
+  if(st.ints.length && !x.ints.some(i => st.ints.includes(i))) return null;
+  if(st.q){ const hay = [x.title,x.org,x.benefit,x.whyCold,x.category].join(" ");
+    if(!st.q.trim().split(/\s+/).every(w => hay.includes(w))) return null; }
+  const ids = st.ids.length ? st.ids : IDS;
+  const hit = ids.filter(i => x.aud[i]);
+  if(!hit.length) return null;
+  return hit.some(i => x.aud[i] === "ok") ? "ok" : "check";
+}
+
+function site(x){ return x.org.replace(/（.*?）/g,"").split(/[\s　]/)[0]; }
+function event(x, s){
+  if(s.k === 0){ const d = new Date(s.dl); d.setDate(d.getDate()-7); const day = d < today() ? today() : d;
+    return {day, title:`截止前提醒：${x.title}（${fmt(s.dl)} 截止）`}; }
+  if(s.k === 2) return {day:s.next, title:`去${site(x)}網站看「${x.title}」有沒有新公告`};
+  return null;
+}
+function evDesc(x){ return `往年情況：${x.statusNote || "見官網"}\n官方網址：${x.url}\n（冷門政府機會雷達提醒）`; }
+function gUrl(x, ev){ const e = new Date(ev.day); e.setDate(e.getDate()+1);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.title)+"&dates="+ymd(ev.day)+"/"+ymd(e)+"&details="+encodeURIComponent(evDesc(x)); }
+function ics(x, ev){
+  const e = new Date(ev.day); e.setDate(e.getDate()+1);
+  const q = s => s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//opportunity-radar//TW","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    `UID:${x.id}-${ymd(ev.day)}@opportunity-radar`,`DTSTAMP:${ymd(new Date())}T000000Z`,
+    `DTSTART;VALUE=DATE:${ymd(ev.day)}`,`DTEND;VALUE=DATE:${ymd(e)}`,`SUMMARY:${q(ev.title)}`,`DESCRIPTION:${q(evDesc(x))}`,
+    "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT9H",`DESCRIPTION:${q(ev.title)}`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([body], {type:"text/calendar;charset=utf-8"}));
+  a.download = `提醒_${x.id}.ics`; a.click();
+}
+
+function whenCell(s){
+  if(s.k === 0) return `<div class="when open"><span class="num">${s.days}</span><span class="unit">天後截止</span><span class="sub">${fmt(s.dl)}</span></div>`;
+  if(s.k === 1) return `<div class="when"><span class="num">隨時</span><span class="unit">可申請</span></div>`;
+  if(s.k === 2) return `<div class="when"><span class="num">${s.next.getMonth()+1}<small style="font-size:.45em">月</small></span><span class="unit">往年開放</span><span class="sub">${s.closed?"今年已截止":"今年未公告"}</span></div>`;
+  return `<div class="when"><span class="num" style="font-size:24px">不定期</span><span class="unit">看官網</span></div>`;
+}
+
+function card(x, m, s){
+  const ev = event(x, s);
+  const ask = m === "check" ? (x.ask || "官網沒寫清楚你的身分能不能申請，先問承辦單位") : "";
+  return `<article class="item" data-id="${esc(x.id)}">
+    ${whenCell(s)}
+    <div>
+      <h3>${esc(x.title)}</h3>
+      <div class="org">${esc(x.org)}・${esc(x.layer)}</div>
+      <div class="tags">${x.gender==="女"?'<span class="tag f">限女性</span>':""}${x.ints.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}${x.ageMin||x.ageMax?`<span class="tag">${x.ageMin?esc(x.ageMin):""}–${x.ageMax?esc(x.ageMax):""} 歲</span>`:""}</div>
+      <p>${esc(x.benefit)}</p>
+      ${ask?`<div class="ask"><b>資格待確認</b>　${esc(ask)}</div>`:""}
+      <p class="why"><b>為什麼冷門</b>　${esc(x.whyCold)}</p>
+      <div class="acts">
+        <a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">看官方公告</a>
+        ${ev?`<button class="btn solid" data-cal>加到行事曆</button>
+        <div class="cal"><span class="hint">${fmt(ev.day)} 提醒你：${esc(ev.title)}</span>
+          <a class="btn" href="${esc(gUrl(x,ev))}" target="_blank" rel="noopener">Google 日曆</a>
+          <button class="btn" data-ics>iPhone／Outlook（.ics）</button></div>`:""}
+      </div>
+      <div class="meta">查證日 ${esc(x.verified)}</div>
+    </div></article>`;
+}
+
+function drawControls(){
+  $("ids").innerHTML = IDS.map(i => `<button class="chip" aria-pressed="${st.ids.includes(i)}" data-v="${esc(i)}">${esc(i)}</button>`).join("");
+  $("ints").innerHTML = INTS.map(i => `<button class="chip" aria-pressed="${st.ints.includes(i)}" data-v="${esc(i)}">${esc(i)}</button>`).join("");
+  for(const b of $("gender").children) b.setAttribute("aria-pressed", b.dataset.g === st.g);
+  $("age").value = st.age || "";
+  $("q").value = st.q || "";
+  $("sampleNote").style.display = st.saved ? "none" : "";
+}
+
+function drawYear(rows){
+  const t = today(), cols = [];
+  for(let i = 0; i < 13; i++){
+    const d = new Date(t.getFullYear(), t.getMonth()+i, 1);
+    const n = rows.filter(r => { const s = r.s; return i === 0 ? s.k === 0 : (s.k === 2 && s.next.getFullYear() === d.getFullYear() && s.next.getMonth() === d.getMonth()); }).length;
+    cols.push({lab: i === 0 ? "收件中" : (d.getMonth() === 0 ? d.getFullYear()+"/1" : (d.getMonth()+1)+"月"), n, now: i === 0});
+  }
+  const max = Math.max(1, ...cols.map(c => c.n));
+  $("months").innerHTML = cols.map(c => `<div class="mcol${c.now?" now":""}" title="${c.n} 個"><span class="mcnt">${c.n||""}</span><div class="mbar" style="height:${c.n? Math.max(6, c.n/max*70):2}px"></div><span class="mlab">${esc(c.lab)}</span></div>`).join("");
+}
+
+function render(){
+  const rows = [];
+  for(const x of DATA){ const m = match(x); if(m) rows.push({x, m, s:status(x)}); }
+  drawYear(rows);
+  const open = rows.filter(r => r.s.k === 0).length, chk = rows.filter(r => r.m === "check").length;
+  $("count").innerHTML = `<div><span class="num big">${rows.length}</span> <span class="lbl">個機會符合</span></div>
+    <div><span class="num big red">${open}</span> <span class="lbl">個現在收件中</span></div>
+    ${chk?`<div><span class="num big">${chk}</span> <span class="lbl">個資格待確認</span></div>`:""}`;
+  if(!rows.length){ $("list").innerHTML = `<p class="empty">沒有符合的機會。試著少選一個興趣，或清除關鍵字。</p>`; return; }
+  const groups = [
+    ["現在可以申請", rows.filter(r => r.s.k === 0).sort((a,b) => a.s.days - b.s.days)],
+    ["隨時可申請", rows.filter(r => r.s.k === 1)],
+    ["等下一次開放：先加到行事曆", rows.filter(r => r.s.k === 2).sort((a,b) => a.s.next - b.s.next)],
+    ["不定期公告", rows.filter(r => r.s.k === 3)],
+  ];
+  $("list").innerHTML = groups.filter(g => g[1].length).map(([h, rs]) =>
+    `<div class="sec"><h2>${esc(h)}（${rs.length}）</h2>${rs.map(r => card(r.x, r.m, r.s)).join("")}</div>`).join("");
+}
+
+function toggle(arr, v){ const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
+$("ids").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; toggle(st.ids, b.dataset.v); save(); drawControls(); render(); };
+$("ints").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; toggle(st.ints, b.dataset.v); save(); drawControls(); render(); };
+$("gender").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; st.g = b.dataset.g; save(); drawControls(); render(); };
+$("age").oninput = () => { const v = parseInt($("age").value, 10); st.age = v > 0 && v < 120 ? v : ""; save(); $("sampleNote").style.display = "none"; render(); };
+$("q").oninput = () => { st.q = $("q").value; save(); $("sampleNote").style.display = "none"; render(); };
+$("clear").onclick = () => { st = {age:"", g:"", ids:[], ints:[], q:"", saved:true}; save(); drawControls(); render(); };
+$("sample").onclick = () => { st = {...SAMPLE, saved:false}; try{ localStorage.removeItem(KEY); }catch(e){} drawControls(); render(); };
+$("list").onclick = e => {
+  const art = e.target.closest(".item"); if(!art) return;
+  const x = DATA.find(d => d.id === art.dataset.id);
+  if(e.target.closest("[data-cal]")) art.querySelector(".cal").classList.toggle("show");
+  if(e.target.closest("[data-ics]")) ics(x, event(x, status(x)));
+};
+drawControls(); render();
+}
+</script>
+</body>
+</html>
